@@ -1,4 +1,3 @@
-
 export interface DicomStudy {
   id: string;
   patientName: string;
@@ -11,6 +10,8 @@ export interface DicomStudy {
   studyInstanceUID: string;
   receivedAt: string;
   status: 'received' | 'processing' | 'archived';
+  linkedWorklistId?: string | null;
+  source?: string;
 }
 
 export interface WorklistItem {
@@ -23,7 +24,8 @@ export interface WorklistItem {
   accessionNumber: string;
   procedure: string;
   status: 'scheduled' | 'arrived' | 'in-progress' | 'completed';
-  studyInstanceUID?: string;
+  studyInstanceUID?: string | null;
+  source?: string;
 }
 
 export enum ConnectionStatus {
@@ -33,22 +35,30 @@ export enum ConnectionStatus {
   ERROR = 'error',
 }
 
-export interface AppSettings {
-  pacs: {
-    aeTitle: string;
-    port: number;
-    wsUrl: string;
-  };
-  ris: {
-    enabled: boolean;
-    aeTitle: string; // Called AE
-    host: string;
-    port: number;
-    pollingInterval: number;
-  };
-  workflow: {
-    autoHideLinked: boolean;
-  };
+export type NetworkState = 'online' | 'offline' | 'degraded';
+export type UserRole = 'admin' | 'tech';
+
+export interface SessionUser {
+  id: string;
+  username: string;
+  drt: string;
+  role: UserRole;
 }
 
-export type NetworkState = 'online' | 'offline' | 'degraded';
+export interface AuditEntry {
+  id: string;
+  createdAt: string;
+  actor: string;
+  action: string;
+  details: string;
+}
+
+export interface SystemStatus {
+  demoMode: boolean;
+  integrations: {
+    pacsWebhook: 'configured' | 'not_configured';
+    risImport: 'configured' | 'not_configured';
+    dicomCStore: 'not_implemented';
+  };
+  counts: { studies: number; worklist: number; pendingStudies: number };
+}

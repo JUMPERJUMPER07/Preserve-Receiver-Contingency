@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { Settings, LogOut, RefreshCw, Clock, AlertTriangle, CheckCircle2, Eye, EyeOff, Shield, ShieldAlert } from "lucide-react";
-import { DicomStudy, WorklistItem, ConnectionStatus, NetworkState } from "../types";
+import { DicomStudy, WorklistItem, ConnectionStatus, NetworkState } from "../../shared/types";
 import { Logo } from "./Logo";
 import { ModalityBadge } from "./ModalityBadge";
 
@@ -29,6 +29,10 @@ interface StagingZoneLayoutProps {
   onRefresh: () => void;
   privacyMode: boolean;
   onTogglePrivacy: () => void;
+  demoMode?: boolean;
+  dataLoading?: boolean;
+  backendError?: string | null;
+  auditEntries?: { id: string; time: string; text: string }[];
 }
 
 function formatSessionTime(seconds: number): string {
@@ -130,6 +134,10 @@ export const StagingZoneLayout: React.FC<StagingZoneLayoutProps> = ({
   onRefresh,
   privacyMode,
   onTogglePrivacy,
+  demoMode = false,
+  dataLoading = false,
+  backendError = null,
+  auditEntries = [],
 }) => {
   const [sessionSeconds, setSessionSeconds] = useState(0);
 
@@ -222,7 +230,7 @@ export const StagingZoneLayout: React.FC<StagingZoneLayoutProps> = ({
             </button>
             <button
               onClick={onRefresh}
-              title="Sincronizar RIS"
+              title="Atualizar dados"
               className="p-1.5 rounded-lg text-slate-500 hover:text-slate-300 hover:bg-slate-800 transition-colors"
             >
               <RefreshCw size={14} />
@@ -244,6 +252,21 @@ export const StagingZoneLayout: React.FC<StagingZoneLayoutProps> = ({
           </div>
         </div>
       </header>
+
+      {demoMode && (
+        <div className="shrink-0 bg-violet-500/10 border-b border-violet-500/30 px-4 py-1.5 text-center">
+          <span className="text-[10px] font-mono font-bold text-violet-300 uppercase tracking-widest">
+            Modo demonstração — dados fictícios, não usar com pacientes reais
+          </span>
+        </div>
+      )}
+      {backendError && (
+        <div className="shrink-0 bg-red-500/10 border-b border-red-500/30 px-4 py-1.5 text-center">
+          <span className="text-[10px] font-mono font-bold text-red-300 uppercase tracking-widest">
+            {backendError}
+          </span>
+        </div>
+      )}
 
       {/* ── CONTINGENCY BANNER ───────────────────────────── */}
       {contingency && (
@@ -268,6 +291,11 @@ export const StagingZoneLayout: React.FC<StagingZoneLayoutProps> = ({
             <span className="text-[10px] font-mono text-slate-500">{studies.length}</span>
           </div>
           <div className="flex-1 overflow-y-auto">
+            {studies.length === 0 && (
+              <p className="text-[11px] text-slate-600 text-center px-4 py-8 leading-relaxed">
+                {dataLoading ? "Carregando estudos…" : "Nenhum estudo recebido. Aguardando ingestão do PACS."}
+              </p>
+            )}
             {studies.map(study => {
               const linked = isLinkedStudy(study);
               const active = selectedStudy?.id === study.id;
@@ -435,8 +463,14 @@ export const StagingZoneLayout: React.FC<StagingZoneLayoutProps> = ({
               <span className="text-[9px] font-mono text-emerald-500">{linkedItems.length} confirmados</span>
             </div>
             <div className="flex gap-2 overflow-x-auto pb-1 min-h-[24px]">
-              {linkedItems.length === 0 ? (
-                <span className="text-[10px] text-slate-700 font-mono">Nenhum vínculo confirmado nesta sessão</span>
+              {linkedItems.length === 0 && auditEntries.length === 0 ? (
+                <span className="text-[10px] text-slate-700 font-mono">Nenhum vínculo confirmado</span>
+              ) : linkedItems.length === 0 ? (
+                auditEntries.slice(0, 6).map(entry => (
+                  <span key={entry.id} className="shrink-0 text-[10px] font-mono text-slate-500 whitespace-nowrap">
+                    {entry.time} · {entry.text}
+                  </span>
+                ))
               ) : (
                 linkedItems.map(item => (
                   <div key={item.id} className="shrink-0 flex items-center gap-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1">
@@ -461,6 +495,11 @@ export const StagingZoneLayout: React.FC<StagingZoneLayoutProps> = ({
             <span className="text-[10px] font-mono text-slate-500">{worklist.filter(w => w.status !== "completed").length}</span>
           </div>
           <div className="flex-1 overflow-y-auto">
+            {worklist.length === 0 && (
+              <p className="text-[11px] text-slate-600 text-center px-4 py-8 leading-relaxed">
+                {dataLoading ? "Carregando worklist…" : "Worklist vazia. Aguardando importação do RIS."}
+              </p>
+            )}
             {worklist.map(item => {
               const linked = isLinkedWorklist(item);
               const active = selectedWorklist?.id === item.id;

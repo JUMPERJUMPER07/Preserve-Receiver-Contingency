@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-server
+data
+.git
+.env
+*.db
+*.db-*
+attached_assets
+artifacts

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { DicomStudy } from '../types';
+import { DicomStudy } from '../../shared/types';
 import { X, FileText, Hash, Calendar, User, Building, Stethoscope, Clock, Database, Info, FileCode } from 'lucide-react';
 import { maskPII, maskBirthDate, maskPatientId } from './StagingZoneLayout';
 
