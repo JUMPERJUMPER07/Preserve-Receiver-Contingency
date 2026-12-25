@@ -373,7 +373,6 @@ export const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ study, onClo
                        transform: `scale(${0.8 + (currentSlice % 15) * 0.01}) rotate(${(currentSlice % 5) - 2}deg)` 
                      }}
                 />
-                <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
                 <div 
                   className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-slate-200 blur-2xl rounded-full opacity-50"
                   style={{ width: `${150 + Math.sin(currentSlice)*20}px`, height: `${180 + Math.cos(currentSlice)*20}px` }}
