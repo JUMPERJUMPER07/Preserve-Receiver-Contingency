@@ -25,7 +25,7 @@
     "@vitejs/plugin-react": "^5.0.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~5.8.2",
-    "vite": "^8.1.5"
+    "vite": "^8.4.6"
   },
   "description": "Preserve — painel DICOM de contingência com backend seguro (SQLite, sessões, auditoria)",
   "engines": {
