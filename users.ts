@@ -26,17 +26,9 @@ function loadUsers(): AppUser[] {
     if (raw) return JSON.parse(raw) as AppUser[];
   } catch { /* ignore */ }
 
-  // Seed default admin user (password: "admin")
-  const defaultAdmin: AppUser = {
-    username: 'admin',
-    // SHA-256 of "admin"
-    passwordHash: '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918',
-    drt: 'ADMIN',
-    role: 'admin',
-    createdAt: new Date().toISOString(),
-  };
-  localStorage.setItem(STORAGE_KEY, JSON.stringify([defaultAdmin]));
-  return [defaultAdmin];
+  // No default account: the first registered user becomes admin
+  // (see registerUser). Never seed known credentials.
+  return [];
 }
 
 function saveUsers(users: AppUser[]): void {
@@ -66,7 +58,8 @@ export async function registerUser(
     username,
     passwordHash: hash,
     drt: drt.toUpperCase(),
-    role: 'tech',
+    // First account created on this terminal is the admin.
+    role: users.length === 0 ? 'admin' : 'tech',
     createdAt: new Date().toISOString(),
   };
   const filtered = users.filter(u => u.username !== username);

@@ -162,9 +162,6 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
                 <InputGroup label="Senha" icon={<Lock size={16} />} type="password" value={password}
                   onChange={e => setPassword(e.target.value)} placeholder="••••••••"
                   accentClass="group-focus-within:text-cyan-400" borderClass={accentFocus} ringClass={accentRing} />
-                <p className="text-[10px] text-slate-600 font-mono text-center pt-1">
-                  Padrão: admin / admin
-                </p>
               </div>
             ) : (
               <div className="space-y-4 animate-in fade-in slide-in-from-right-4 duration-300">
