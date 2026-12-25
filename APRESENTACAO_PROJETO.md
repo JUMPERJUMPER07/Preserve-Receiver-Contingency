@@ -1,6 +1,12 @@
 # Preserve - DICOM Contingency Dashboard
 ## Apresentação Executiva do Projeto
 
+> **Atualização (reestruturação):** o sistema ganhou backend real com banco,
+> autenticação no servidor, auditoria e endpoints de integração HTTP.
+> O receptor DICOM nativo e o reenvio ao PACS central continuam pendentes —
+> ver `docs/INTEGRACOES.md`. Trechos abaixo que falam em "próxima fase:
+> acoplamento" devem ser lidos com essa atualização.
+
 > [!NOTE]
 > **O que é este sistema?**
 > Uma Staging Zone (Zona de Retenção) inteligente para imagens radiológicas, desenvolvida para atuar como contingência de rede e painel de reconciliação de dados antes do envio ao PACS principal.

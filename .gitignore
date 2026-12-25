@@ -26,3 +26,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Banco local e builds
+data/
+dist-server/
+*.db
+*.db-shm
+*.db-wal
+
+!.env.example
